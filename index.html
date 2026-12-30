@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="km" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morakot Book shop - ហាងលក់សៀវភៅ មរកត</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="Home.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                colors: {
+                    emeraldMorakot: '#0F5132', emeraldDark: '#093822', emeraldLight: '#E8F3EE',
+                    goldAccent: '#D4AF37', goldLight: '#FBF6E6', paperBg: '#FAF8F5', charcoalText: '#1E293B'
+                },
+                fontFamily: {
+                    khmer: ['"Kantumruy Pro"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    serifTitle: ['"Playfair Display"', '"Kantumruy Pro"', 'serif']
+                }
+            } }
+        }
+    </script>
+</head>
+<body class="font-khmer bg-paperBg text-charcoalText antialiased selection:bg-emeraldMorakot selection:text-white">
+
+    
+    <header class="book-navbar-wrapper">
+        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+            <nav class="open-book-nav" aria-label="Main Navigation">
+                <div class="book-spine"></div>
+                <div class="book-ribbon"></div>
+
+                <div class="book-page left-page">
+                    <a href="Home.html" class="flex items-center gap-3 group shrink-0">
+                        <div class="w-10 h-10 rounded-xl bg-emeraldMorakot text-goldAccent flex items-center justify-center shadow-md group-hover:bg-emeraldDark transition">
+                            <i class="fa-solid fa-book-open text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="font-serifTitle text-lg sm:text-xl font-bold text-emeraldMorakot block leading-none">Morakot Book shop</span>
+                            <span class="text-[11px] font-medium text-amber-700">ហាងលក់សៀវភៅ មរកត</span>
+                        </div>
+                    </a>
+                    <ul class="nav-links hidden md:flex items-center gap-5 lg:gap-6">
+                        <li><a href="Home.html" class="active">Home page</a></li>
+                        <li><a href="book.html">Books</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="#about " class="active">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="book-page right-page">
+                    <span class="hidden lg:inline-flex items-center gap-2 text-xs font-semibold text-emeraldMorakot bg-emeraldLight px-3 py-1.5 rounded-full">
+                        <i class="fa-solid fa-feather-pointed text-amber-600"></i> បណ្ណាគារសៀវភៅខ្មែរ
+                    </span>
+                    <div class="flex items-center gap-3 ml-auto">
+                        <button onclick="toggleCart(true)" class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-emeraldMorakot text-white hover:bg-emeraldDark transition flex items-center gap-2 font-semibold shadow-sm">
+                            <i class="fa-solid fa-bag-shopping text-base text-goldAccent"></i>
+                            <span class="hidden sm:inline text-sm">កន្ត្រក</span>
+                            <span id="cart-badge" class="bg-goldAccent text-emeraldDark text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                        </button>
+                        <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-emeraldMorakot bg-emeraldLight hover:bg-emeraldMorakot hover:text-white transition" aria-label="Menu">
+                            <i class="fa-solid fa-bars text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden max-w-7xl mx-auto mt-2 px-4">
+            <div class="bg-white border border-emeraldMorakot/15 rounded-2xl p-3 space-y-1.5 shadow-lg">
+                <a href="Home.html" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-emeraldMorakot bg-emeraldLight">Home page (ទំព័រដើម)</a>
+                <a href="book.html" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-emeraldLight">Books (សៀវភៅទាំងអស់)</a>
+                <a href="categories.html" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-emeraldLight">Categories (ប្រភេទសៀវភៅ)</a>
+                <a href="#about" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-emeraldLight">About Us (អំពីយើង)</a>
+                <a href="#contact" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-emeraldLight">Contact (ទំនាក់ទំនង)</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO ==================== -->
+    <section id="home" class="relative overflow-hidden py-14 sm:py-20 border-b border-emeraldMorakot/10">
+        <div id="hero-bg-1" class="hero-bg-slide active" style="background-image: url('bg1.png');"></div>
+        <div id="hero-bg-2" class="hero-bg-slide" style="background-image: url('bg2.png');"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 border border-emeraldMorakot/20 text-emeraldMorakot text-sm font-semibold shadow-sm">
+                       <i class="fa-solid fa-star text-amber-600"></i>
+                        <span>បណ្ណាគារសៀវភៅរឿងខ្មែរ និងអក្សរសិល្ប៍</span>
+                    </div>
+                    <h1 class="font-serifTitle text-4xl sm:text-5xl lg:text-6xl font-bold text-emeraldMorakot leading-tight">
+                        បើកទំព័រសៀវភៅខ្មែរ <br>
+                        <span class="text-amber-700">បើកពិភពចំណេះដឹង</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-700 max-w-2xl mx-auto lg:mx-0 leading-relaxed bg-white/75 backdrop-blur-sm p-4 rounded-2xl">
+                        ស្វាគមន៍មកកាន់ <strong>Morakot Book shop (ហាងលក់សៀវភៅ មរកត)</strong>។ យើងប្រមូលផ្តុំសៀវភៅរឿងព្រេងខ្មែរ ប្រលោមលោកបុរាណ និងសម័យ ប្រវត្តិសាស្ត្រ ព្រមទាំងសៀវភៅអប់រំកុមារដែលមានគុណភាពបោះពុម្ពខ្ពស់។
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="book.html" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-emeraldMorakot hover:bg-emeraldDark text-white font-semibold shadow-lg transition flex items-center justify-center gap-2">
+                            <span>ស្វែងរកសៀវភៅ (Explore Books)</span><i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="categories.html" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/95 hover:bg-goldLight text-emeraldMorakot border border-emeraldMorakot/20 font-semibold transition flex items-center justify-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-layer-group text-amber-600"></i><span>មើលប្រភេទសៀវភៅ</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md bg-white/95 backdrop-blur-sm p-6 sm:p-8 rounded-3xl shadow-xl border border-emeraldMorakot/15">
+                        <div class="absolute -top-4 -right-4 bg-goldAccent text-emeraldDark font-bold px-4 py-2 rounded-2xl shadow-md text-sm">★ លក់ដាច់បំផុត</div>
+                        <div class="flex items-center gap-5">
+                            <div class="w-32 sm:w-36 h-48 sm:h-52 rounded-r-xl rounded-l-sm overflow-hidden book-cover-shadow shrink-0 border-l-4 border-goldAccent bg-slate-100">
+                                <img src="image1.png" alt="រឿង ទុំទាវ" class="w-full h-full object-cover">
+                            </div>
+                            <div class="space-y-3">
+                                <span class="text-xs font-bold text-amber-700 bg-goldLight px-2.5 py-1 rounded-md">សៀវភៅប្រចាំសប្តាហ៍</span>
+                                <h2 class="text-xl font-bold text-slate-800">រឿង ទុំទាវ (Tum Teav)</h2>
+                                <p class="text-xs sm:text-sm text-slate-600">ស្នាដៃអក្សរសិល្ប៍បុរាណខ្មែរដ៏ល្បីល្បាញ បង្ហាញពីស្នេហាស្មោះស្ម័គ្រ និងប្រពៃណីទំនៀមទម្លាប់ខ្មែរ។</p>
+                                <div class="flex items-center justify-between pt-2">
+                                    <span class="text-lg font-bold text-emeraldMorakot">$6.50</span>
+                                    <button onclick="addToCart(1)" class="px-4 py-2 rounded-xl bg-emeraldMorakot hover:bg-emeraldDark text-white text-xs font-semibold transition">+ ដាក់កន្ត្រក</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. CATEGORIES ==================== -->
+    <section id="categories" class="py-16 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-amber-700 font-semibold text-sm uppercase tracking-wider">Categories</span>
+                <h2 class="text-3xl font-bold text-emeraldMorakot mt-1">ប្រភេទសៀវភៅ (Book Categories)</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">ជ្រើសរើសប្រភេទសៀវភៅដែលអ្នកចូលចិត្ត</p>
+            </div>
+            <div id="category-buttons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                <button onclick="filterByCategory('all')" data-cat="all" class="cat-btn p-5 rounded-2xl border-2 border-emeraldMorakot bg-emeraldMorakot text-white text-center transition shadow-sm">
+                    <i class="fa-solid fa-book text-2xl mb-2 text-goldAccent"></i>
+                    <h3 class="font-bold text-sm sm:text-base">ទាំងអស់</h3><p class="text-xs opacity-80">All Books</p>
+                </button>
+                <button onclick="filterByCategory('folktale')" data-cat="folktale" class="cat-btn p-5 rounded-2xl border-2 border-slate-200 bg-paperBg text-slate-700 hover:border-emeraldMorakot text-center transition">
+                    <i class="fa-solid fa-scroll text-2xl mb-2 text-amber-600"></i>
+                    <h3 class="font-bold text-sm sm:text-base">រឿងព្រេងខ្មែរ</h3><p class="text-xs text-slate-500">Khmer Folktales</p>
+                </button>
+                <button onclick="filterByCategory('novel')" data-cat="novel" class="cat-btn p-5 rounded-2xl border-2 border-slate-200 bg-paperBg text-slate-700 hover:border-emeraldMorakot text-center transition">
+                    <i class="fa-solid fa-feather-pointed text-2xl mb-2 text-emeraldMorakot"></i>
+                    <h3 class="font-bold text-sm sm:text-base">ប្រលោមលោក</h3><p class="text-xs text-slate-500">Khmer Novels</p>
+                </button>
+                <button onclick="filterByCategory('history')" data-cat="history" class="cat-btn p-5 rounded-2xl border-2 border-slate-200 bg-paperBg text-slate-700 hover:border-emeraldMorakot text-center transition">
+                    <i class="fa-solid fa-landmark text-2xl mb-2 text-rose-700"></i>
+                    <h3 class="font-bold text-sm sm:text-base">ប្រវត្តិសាស្ត្រ</h3><p class="text-xs text-slate-500">History & Culture</p>
+                </button>
+                <button onclick="filterByCategory('kids')" data-cat="kids" class="cat-btn col-span-2 sm:col-span-1 p-5 rounded-2xl border-2 border-slate-200 bg-paperBg text-slate-700 hover:border-emeraldMorakot text-center transition">
+                    <i class="fa-solid fa-child-reaching text-2xl mb-2 text-sky-600"></i>
+                    <h3 class="font-bold text-sm sm:text-base">អប់រំ & កុមារ</h3><p class="text-xs text-slate-500">Education & Kids</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. BOOKS CATALOG ==================== -->
+
+    <section id="books" class="py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-amber-700 font-semibold text-sm uppercase tracking-wider">Our Collection</span>
+                    <h2 class="text-3xl font-bold text-emeraldMorakot mt-1">សៀវភៅរឿងខ្មែរ និងចំណេះដឹងទូទៅ</h2>
+                </div>
+                <div class="relative w-full md:w-80">
+                    <input type="text" id="search-input" oninput="handleSearch()" placeholder="ស្វែងរកចំណងជើង ឬអ្នកនិពន្ធ..." class="w-full pl-11 pr-4 py-3 rounded-xl bg-white border border-slate-300 focus:outline-none focus:border-emeraldMorakot text-sm shadow-sm">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                </div>
+            </div>
+            <div class="mb-6 flex items-center justify-between text-sm text-slate-600">
+                <p id="books-count-text">កំពុងបង្ហាញសៀវភៅទាំងអស់</p>
+                <button onclick="resetFilters()" id="reset-filter-btn" class="hidden text-emeraldMorakot font-semibold hover:underline">បង្ហាញទាំងអស់វិញ</button>
+            </div>
+            <div id="books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7"></div>
+            <div id="no-results" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
+                <i class="fa-solid fa-book-open-reader text-4xl text-slate-300 mb-3"></i>
+                <h3 class="text-lg font-bold text-slate-700">រកមិនឃើញសៀវភៅដែលអ្នកស្វែងរកទេ</h3>
+                <button onclick="resetFilters()" class="mt-4 px-6 py-2.5 rounded-xl bg-emeraldMorakot text-white text-sm font-semibold">បង្ហាញសៀវភៅទាំងអស់</button>
+            </div>
+        </div> 
+    </section>
+
+    <!-- ==================== 5. ABOUT ==================== -->
+    <section id="about" class="py-16 sm:py-20 bg-emeraldMorakot text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-goldAccent text-xs font-semibold uppercase">About Morakot Book shop</span>
+                    <h2 class="font-serifTitle text-3xl sm:text-4xl font-bold leading-tight">
+                        រក្សា និងលើកស្ទួយវប្បធម៌នៃការអាន <br><span class="text-goldAccent">និងអក្សរសិល្ប៍ខ្មែរ</span>
+                    </h2>
+                    <p class="text-emerald-100 leading-relaxed text-sm sm:text-base">
+                        <strong>Morakot Book shop (ហាងលក់សៀវភៅ មរកត)</strong> ត្រូវបានបង្កើតឡើងដោយក្តីស្រឡាញ់ចំពោះសៀវភៅ និងអក្សរសាស្ត្រខ្មែរ។ យើងជឿជាក់ថាសៀវភៅរឿងព្រេងខ្មែរ និងប្រលោមលោកល្អៗ គឺជាស្ពានតភ្ជាប់មនុស្សជំនាន់ក្រោយឱ្យយល់ដឹងពីប្រពៃណី វប្បធម៌ និងគុណធម៌ដ៏ផូរផង់របស់ដូនតាខ្មែរ។
+                    </p>
+                </div>
+                <div class="bg-paperBg text-charcoalText p-8 sm:p-10 rounded-3xl shadow-2xl border-t-4 border-goldAccent">
+                    <i class="fa-solid fa-quote-left text-4xl text-emeraldMorakot/20 mb-4"></i>
+                    <blockquote class="text-lg sm:text-xl font-medium text-slate-800 leading-relaxed italic">
+                        «សៀវភៅគឺជាមិត្តដ៏ស្មោះត្រង់បំផុត ដែលផ្តល់នូវប្រាជ្ញា ការកម្សាន្ត និងបទពិសោធន៍ជីវិតដោយមិនទាមទារអ្វីតបស្នងវិញឡើយ។»
+                    </blockquote>
+                    <div class="mt-6 pt-6 border-t border-slate-200 flex items-center justify-between">
+                        <div>
+                            <p class="font-bold text-emeraldMorakot">ក្រុមការងារ Morakot Book shop</p>
+                            <p class="text-xs text-slate-500">ភ្នំពេញ, ប្រទេសកម្ពុជា</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full bg-emeraldLight text-emeraldMorakot flex items-center justify-center font-bold">មរកត</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT ==================== -->
+    <section id="contact" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-700 font-semibold text-sm uppercase tracking-wider">Contact Us</span>
+                <h2 class="text-3xl font-bold text-emeraldMorakot mt-1">ទំនាក់ទំនងមកកាន់យើង</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-5 space-y-5 bg-paperBg p-7 rounded-3xl border border-slate-200">
+                    <h3 class="text-xl font-bold text-emeraldMorakot">ព័ត៌មានហាងលក់សៀវភៅ មរកត</h3>
+                    <p class="text-sm text-slate-600 flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-emeraldMorakot mt-1 w-4 text-center"></i>
+                        <span>ផ្ទះលេខ ១២៨ ផ្លូវ ២៧១ រាជធានីភ្នំពេញ</span>
+                    </p>
+                    <p class="text-sm text-slate-600 flex items-start gap-3">
+                        <i class="fa-solid fa-phone text-emeraldMorakot mt-1 w-4 text-center"></i>
+                        <span>
+                            <a href="tel:012345678" class="hover:text-emeraldMorakot hover:underline">012 345 678</a> /
+                            <a href="tel:0969876543" class="hover:text-emeraldMorakot hover:underline">096 987 6543</a>
+                        </span>
+                    </p>
+                    <p class="text-sm text-slate-600 flex items-start gap-3">
+                        <i class="fa-solid fa-envelope text-emeraldMorakot mt-1 w-4 text-center"></i>
+                        <a href="mailto:csocheat210@gmail.com" class="hover:text-emeraldMorakot hover:underline break-all">csocheat210@gmail.com</a>
+                    </p>
+                    <p class="text-sm text-slate-600 flex items-start gap-3">
+                        <i class="fa-brands fa-telegram text-emeraldMorakot mt-1 w-4 text-center"></i>
+                        <a data-telegram target="_blank" rel="noopener" class="hover:text-emeraldMorakot hover:underline telegram-name"></a>
+                    </p>
+                    <p class="text-sm text-slate-600 flex items-start gap-3">
+                        <i class="fa-solid fa-clock text-emeraldMorakot mt-1 w-4 text-center"></i>
+                        <span>ចន្ទ - អាទិត្យ៖ ៨:០០ ព្រឹក - ៨:០០ យប់</span>
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-200">
+                        <a data-telegram target="_blank" rel="noopener" class="px-4 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-telegram text-lg"></i><span>Chat Telegram</span>
+                        </a>
+                        <a href="mailto:csocheat210@gmail.com" class="px-4 py-3 rounded-xl bg-emeraldMorakot hover:bg-emeraldDark text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-envelope text-lg"></i><span>ផ្ញើអ៊ីមែល</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-paperBg p-7 rounded-3xl border border-slate-200">
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input type="text" id="msg-name" required placeholder="ឈ្មោះរបស់អ្នក *" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm">
+                            <input type="tel" id="msg-phone" required placeholder="លេខទូរស័ព្ទ / Telegram *" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm">
+                        </div>
+                        <textarea rows="4" id="msg-text" required placeholder="សរសេរសាររបស់អ្នកនៅទីនេះ..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm"></textarea>
+                        <button type="submit" class="px-8 py-3.5 rounded-xl bg-emeraldMorakot hover:bg-emeraldDark text-white font-semibold text-sm transition">ផ្ញើសារឥឡូវនេះ (Send Message)</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mt-10 bg-paperBg p-4 sm:p-5 rounded-3xl border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 px-1">
+                    <h3 class="text-lg font-bold text-emeraldMorakot flex items-center gap-2">
+                        <i class="fa-solid fa-map-location-dot text-amber-600"></i> ទីតាំងហាងរបស់យើង
+                    </h3>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Street+271+Phnom+Penh+Cambodia" target="_blank" rel="noopener"
+                       class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white border border-emeraldMorakot/30 text-emeraldMorakot hover:bg-emeraldMorakot hover:text-white text-sm font-semibold transition">
+                        <i class="fa-solid fa-diamond-turn-right"></i><span>បើកក្នុង Google Maps / ណែនាំផ្លូវ</span>
+                    </a>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+                    <iframe title="ទីតាំង Morakot Book shop" src="https://www.google.com/maps?q=Street+271,+Phnom+Penh,+Cambodia&output=embed"
+                        width="100%" height="380" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="bg-emeraldDark text-emerald-100 py-8 text-center text-sm">
+        <div class="flex items-center justify-center gap-5 mb-3 text-lg">
+            <a data-telegram target="_blank" rel="noopener" title="Telegram" class="hover:text-goldAccent transition"><i class="fa-brands fa-telegram"></i></a>
+            <a href="mailto:csocheat210@gmail.com" title="Email" class="hover:text-goldAccent transition"><i class="fa-solid fa-envelope"></i></a>
+            <a href="#contact" title="ទីតាំង" class="hover:text-goldAccent transition"><i class="fa-solid fa-location-dot"></i></a>
+        </div>
+        <p>&copy; 2026 Morakot Book shop - ហាងលក់សៀវភៅ មរកត។ រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+    </footer>
+
+    <!-- ==================== 8. QUICK VIEW MODAL ==================== -->
+    <div id="book-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl animate-fade-in">
+            <div id="modal-content" class="p-6 sm:p-8"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 9. CART DRAWER (with payment choice) ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/50"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+            <div class="p-5 bg-emeraldMorakot text-white flex items-center justify-between">
+                <h3 class="font-bold text-lg"><i class="fa-solid fa-bag-shopping text-goldAccent mr-2"></i>កន្ត្រកសៀវភៅ</h3>
+                <button onclick="toggleCart(false)" class="p-2 rounded-lg hover:bg-white/10" aria-label="Close"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+            <div id="cart-footer" class="p-5 bg-paperBg border-t border-slate-200 space-y-3 max-h-[70vh] overflow-y-auto">
+                <div class="flex justify-between items-center font-bold">
+                    <span>សរុបទឹកប្រាក់:</span>
+                    <span id="cart-total" class="text-xl text-emeraldMorakot">$0.00</span>
+                </div>
+                <form id="checkout-form" onsubmit="handleCheckout(event)" class="space-y-3 pt-2 border-t border-slate-200">
+                    <input type="text" id="cust-name" required placeholder="ឈ្មោះអ្នកទទួល *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm">
+                    <input type="tel" id="cust-phone" required placeholder="លេខទូរស័ព្ទទំនាក់ទំនង *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm">
+                    <input type="text" id="cust-address" required placeholder="ទីតាំងដឹកជញ្ជូន *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm">
+
+                    <p class="text-sm font-semibold text-slate-700 pt-1">វិធីបង់ប្រាក់ (Payment)</p>
+                    <label class="pay-option flex items-center gap-3 p-3 rounded-xl border border-slate-300 bg-white text-sm cursor-pointer">
+                        <input type="radio" name="pay-method" value="aba" checked class="accent-emerald-800">
+                        <span><strong>ABA Bank</strong> <span class="text-slate-500">(ABA Mobile / KHQR)</span></span>
+                    </label>
+                    <label class="pay-option flex items-center gap-3 p-3 rounded-xl border border-slate-300 bg-white text-sm cursor-pointer">
+                        <input type="radio" name="pay-method" value="acleda" class="accent-emerald-800">
+                        <span><strong>ACLEDA Bank</strong> <span class="text-slate-500">(ACLEDA Mobile / KHQR)</span></span>
+                    </label>
+                    <label class="pay-option flex items-center gap-3 p-3 rounded-xl border border-slate-300 bg-white text-sm cursor-pointer">
+                        <input type="radio" name="pay-method" value="cod" class="accent-emerald-800">
+                        <span><strong>បង់ពេលទទួលទំនិញ</strong> <span class="text-slate-500">(Cash on delivery)</span></span>
+                    </label>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-emeraldMorakot hover:bg-emeraldDark text-white font-bold text-sm transition">
+                        បន្តទៅបង់ប្រាក់ (Continue)
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 10. PAYMENT MODAL (QR) ==================== -->
+    <div id="pay-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 text-center space-y-4">
+            <h3 id="pay-title" class="text-xl font-bold text-emeraldMorakot"></h3>
+            <img id="pay-qr" src="image.png" alt="QR code" class="w-56 h-56 object-contain mx-auto rounded-xl border border-slate-200 bg-slate-50">
+            
+            <div class="text-sm text-slate-600 space-y-1">
+                <p>ឈ្មោះគណនី៖ <strong id="pay-acc-name"></strong></p>
+                <p>លេខគណនី៖ <strong id="pay-acc-no"></strong></p>
+                <p>ចំនួនទឹកប្រាក់៖ <strong id="pay-amount" class="text-emeraldMorakot text-lg"></strong></p>
+                <p>Remark៖ <strong id="pay-order-id"></strong></p>
+            </div>
+            <p class="text-xs text-slate-500">សូមសរសេរលេខ Remark ខាងលើពេលផ្ទេរប្រាក់ ដើម្បីឱ្យយើងស្គាល់ការបញ្ជាទិញរបស់អ្នក។ បន្ទាប់ពីបង់ហើយ សូមចុចប៊ូតុងខាងក្រោម ដើម្បីផ្ញើការបញ្ជាទិញទៅ Telegram។</p>
+            <button onclick="confirmPaid()" class="w-full py-3 rounded-xl bg-emeraldMorakot hover:bg-emeraldDark text-white font-bold text-sm">ខ្ញុំបានបង់ប្រាក់ហើយ</button>
+            <button onclick="closePayModal()" class="w-full py-2 text-sm text-slate-500 hover:underline">ត្រឡប់ក្រោយ</button>
+        </div>
+    </div>
+
+    <script src="Home.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Morakot Book Shop - Khmer stories, novels and books.">
+  <title>Morakot Book Shop | ហាងលក់សៀវភៅមរកត</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="categories.css">
+</head>
+<body>
+  <div class="announcement">📚 ស្វាគមន៍មកកាន់ Morakot Book Shop — Discover a story worth keeping.</div>
+
+  <header class="site-header">
+    <nav class="navbar container">
+      <a class="brand" href="#home" aria-label="Morakot Book Shop home">
+        <span class="brand-mark">📖</span>
+        <span><strong>Morakot Book Shop</strong><small>អានថ្ងៃនេះ ដើម្បីថ្ងៃស្អែក</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+      <div class="nav-links" id="navLinks">
+        <ul class="nav-links">
+          <li><a href="Home.html">Home page</a></li>
+          <li><a href="book.html">Books</a></li>
+          <li><a href="categories.html" class="active">Categories</a></li>
+          <li><a href="Home.html#about">About Us</a></li>
+          <li><a href="Home.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <button class="cart-button" id="cartOpen" aria-label="Open shopping cart">🛒 <span>កន្ត្រក</span><b id="cartCount">0</b></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+     <div id="hero-bg-1" class="hero-bg-slide active" style="background-image: url('bg1.png');"></div>
+        <div id="hero-bg-2" class="hero-bg-slide" style="background-image: url('bg2.png');"></div>
+        <div class="hero-overlay"></div>
+      <div class="hero-shade"> </div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow light">✦ YOUR NEXT CHAPTER STARTS HERE</span>
+          <h1>សៀវភៅល្អៗ<br><em>បើកពិភពថ្មី</em></h1>
+          <p>ស្វែងរករឿងនិទាន ប្រលោមលោក និងសៀវភៅខ្មែរជាច្រើននៅ <strong>Morakot Book Shop</strong>។ ជ្រើសរើសសៀវភៅដែលអ្នកស្រឡាញ់ ហើយចាប់ផ្តើមដំណើរនៃការអានថ្ងៃនេះ។</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#books">ស្វែងរកសៀវភៅ <span>→</span></a>
+            <a class="btn btn-glass" href="#bestsellers">មើលសៀវភៅលក់ដាច់</a>
+          </div>
+          <div class="hero-trust"><span>★★★★★</span> សៀវភៅជ្រើសរើសយ៉ាងពិសេស · Books for every reader</div>
+        </div>
+        <aside class="hero-feature">
+        
+          <div class="feature-cover cover-tum"> <img src="image1.png" alt=""><span>រឿងអក្សរសិល្ប៍ខ្មែរ</span><strong>ទុំទាវ</strong><small>TUM TEAV</small></div>
+          <div class="feature-info"><small>EDITOR'S CHOICE</small><h3>រឿង ទុំទាវ (Tum Teav)</h3><p>ស្នាដៃអក្សរសិល្ប៍ខ្មែរដ៏ល្បីល្បាញ ដែលមិនគួររំលង។</p><div><b>$6.50</b><a href="#books">Explore →</a></div></div>
+        </aside>
+      </div>
+      <div class="hero-bottom container"><span>✦ Curated Khmer stories</span><span>✦ New books every month</span><span>✦ Special reader offers</span></div>
+    </section>
+
+    <section class="category-strip section-pad">
+      <div class="container">
+        <div class="section-heading compact"><span class="eyebrow">EXPLORE BY GENRE</span><h2>ប្រភេទសៀវភៅ <em>(Book Categories)</em></h2><p>ជ្រើសរើសប្រភេទសៀវភៅដែលអ្នកចូលចិត្ត</p></div>
+        <div class="category-list" id="categoryList">
+          <button class="category-chip selected" data-category="all"><span>📚</span><b>សៀវភៅទាំងអស់</b><small>All Books</small></button>
+          <button class="category-chip" data-category="folktale"><span>🏺</span><b>រឿងព្រេងខ្មែរ</b><small>Khmer Folktales</small></button>
+          <button class="category-chip" data-category="novel"><span>🌿</span><b>ប្រលោមលោក</b><small>Khmer Novels</small></button>
+          <button class="category-chip" data-category="history"><span>🏛️</span><b>ប្រវត្តិសាស្ត្រ</b><small>History & Culture</small></button>
+          <button class="category-chip" data-category="kids"><span>🧸</span><b>កុមារ និងអប់រំ</b><small>Education & Kids</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="shelf-section section-pad" id="new-arrivals">
+      <div class="container">
+        <div class="section-heading row-heading"><div><span class="eyebrow">JUST LANDED</span><h2>សៀវភៅថ្មីៗ <em>(New Arrivals)</em></h2><p>ស្នាដៃថ្មីៗដែលទើបមកដល់ហាង</p></div><a class="text-link" href="#books">មើលទាំងអស់ →</a></div>
+        <div class="book-grid featured-grid" id="newArrivalsGrid"></div>
+      </div>
+    </section>
+
+    <section class="bestseller-band" id="bestsellers">
+      <div class="container bestseller-inner">
+        <div class="bestseller-copy"><span class="eyebrow light">READERS' FAVORITES</span><h2>សៀវភៅលក់ដាច់<br><em>Best Sellers</em></h2><p>សៀវភៅដែលអ្នកអានជាច្រើនកំពុងស្រឡាញ់។ សាកល្បងអានស្នាដៃពេញនិយមទាំងនេះ!</p><a href="#books" class="btn btn-gold">រកមើលសៀវភៅ →</a></div>
+        <div class="best-mini-covers"><div class="mini-cover mini-one">ទុំទាវ</div><div class="mini-cover mini-two">កុលាប<br>ប៉ៃលិន</div><div class="mini-cover mini-three">រាមកេរ្តិ៍</div><div class="mini-cover mini-four">រឿងព្រេង<br>ខ្មែរ</div></div>
+      </div>
+    </section>
+    <section class="section-pad" id="bestseller-books">
+      <div class="container"><div class="section-heading row-heading"><div><span class="eyebrow">MOST LOVED BOOKS</span><h2>សៀវភៅពេញនិយម <em>(Bestsellers)</em></h2><p>ជម្រើសកំពូលពីអ្នកអានរបស់យើង</p></div></div><div class="book-grid" id="bestsellersGrid"></div></div>
+    </section>
+
+    <section class="discount-section section-pad" id="discounts">
+      <div class="container">
+        <div class="discount-banner"><div><span class="eyebrow light">LIMITED-TIME OFFER</span><h2>បញ្ចុះតម្លៃពិសេស <em>Special Discounts</em></h2><p>សន្សំបានកាន់តែច្រើន លើសៀវភៅដែលអ្នកចូលចិត្ត។</p></div><div class="discount-stamp">UP TO<br><strong>30%</strong><br>OFF</div></div>
+        <div class="section-heading row-heading"><div><span class="eyebrow">GOOD BOOKS, BETTER PRICES</span><h2>សៀវភៅបញ្ចុះតម្លៃ <em>(On Sale)</em></h2></div></div>
+        <div class="book-grid" id="discountGrid"></div>
+      </div>
+    </section>
+
+    <section class="all-books section-pad" id="books">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">THE MORAKOT COLLECTION</span><h2>សៀវភៅទាំងអស់ <em>(Our Book Collection)</em></h2><p>ស្វែងរកក្នុងចំណោមសៀវភៅ និងរឿងចំនួន ៣០ ចំណងជើង</p></div>
+        <div class="catalog-tools"><label class="search-box">⌕ <input id="searchInput" type="search" placeholder="ស្វែងរកចំណងជើង ឬអ្នកនិពន្ធ... / Search books"></label><select id="sortSelect" aria-label="Sort books"><option value="default">តម្រៀបតាមលំនាំដើម</option><option value="price-low">តម្លៃ: ទាបទៅខ្ពស់</option><option value="price-high">តម្លៃ: ខ្ពស់ទៅទាប</option><option value="title">ឈ្មោះ A-Z</option></select></div>
+        <div class="book-grid" id="allBooksGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>រកមិនឃើញសៀវភៅទេ។ សូមសាកល្បងពាក្យផ្សេង។</p>
+      </div>
+    </section>
+
+    <section class="about-section section-pad" id="about"><div class="container about-card"><div class="about-icon">📚</div><div><span class="eyebrow">A LITTLE ABOUT US</span><h2>Morakot Book Shop</h2><p>យើងជឿថាសៀវភៅមួយក្បាលអាចបើកទ្វារទៅកាន់ពិភពថ្មី។ ហាងសៀវភៅមរកតប្រមូលផ្តុំស្នាដៃអក្សរសិល្ប៍ខ្មែរ រឿងព្រេង ប្រវត្តិសាស្ត្រ និងសៀវភៅសម្រាប់កុមារ ដើម្បីលើកកម្ពស់វប្បធម៌នៃការអាន។</p><p class="about-en">We bring stories, knowledge and inspiration closer to every reader.</p></div></div></section>
+  </main>
+
+  <footer><div class="container footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">📖</span><span><strong>Morakot Book Shop</strong><small>អានថ្ងៃនេះ ដើម្បីថ្ងៃស្អែក</small></span></a><p>© 2026 Morakot Book Shop. Made for book lovers. ✦</p><a href="#home">Back to top ↑</a></div></footer>
+
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-head"><div><span class="eyebrow">YOUR SELECTION</span><h2>កន្ត្រកទំនិញ <small>(Your Cart)</small></h2></div><button id="cartClose" class="close-btn" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"><p class="cart-empty">កន្ត្រករបស់អ្នកនៅទទេ 📚</p></div>
+    <div class="cart-summary"><div><span>សរុប (Subtotal)</span><strong id="cartTotal">$0.00</strong></div><button class="btn btn-green checkout-btn" id="checkoutBtn">បញ្ជាទិញ (Checkout) →</button><small>ការបញ្ជាទិញនេះជាគំរូសម្រាប់គម្រោង Front-end។</small></div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="categories.js"></script>
+</body>
+</html>

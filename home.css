@@ -1,0 +1,64 @@
+/* Hero Background Slides (`bg1.png` & `bg2.png`) */
+/* ===== Hero background slideshow ===== */
+
+
+.hero-bg-slide {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    background-size: cover; background-position: center; background-repeat: no-repeat;
+    opacity: 0; transition: opacity 0.9s ease-in-out; z-index: 0;
+}
+.hero-bg-slide.active { opacity: 1; }
+.hero-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(135deg, rgba(250, 248, 245, 0.72), rgba(232, 243, 238, 0.55));
+}
+
+/* ===== Open-Book Navbar ===== */
+.book-navbar-wrapper {
+    position: sticky; top: 0; z-index: 40; padding: 12px 0 8px;
+    background: linear-gradient(180deg, rgba(250, 248, 245, 0.96) 75%, rgba(250, 248, 245, 0));
+    backdrop-filter: blur(6px);
+}
+.open-book-nav {
+    position: relative; display: grid; grid-template-columns: 1.35fr 0.65fr;
+    background: #fffdf9; border: 3px solid #0f5132; border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(15, 81, 50, 0.12), inset 0 0 16px rgba(212, 175, 55, 0.08);
+    overflow: visible;
+}
+.book-spine {
+    position: absolute; top: 0; bottom: 0; left: 67.5%; width: 20px; transform: translateX(-50%);
+    background: linear-gradient(90deg, rgba(15, 81, 50, 0.02), rgba(15, 81, 50, 0.14) 50%, rgba(15, 81, 50, 0.02));
+    pointer-events: none;
+}
+.book-ribbon {
+    position: absolute; top: -3px; left: calc(67.5% + 12px); width: 13px; height: 32px; background: #d4af37;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.18);
+}
+.book-page { padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+.nav-links { list-style: none; margin: 0; padding: 0; }
+.nav-links a {
+    position: relative; text-decoration: none; font-weight: 600; font-size: 0.92rem;
+    color: #334155; padding-bottom: 4px; transition: color 0.2s ease; white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active { color: #0f5132; }
+.nav-links a.active::after, .nav-links a:hover::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #d4af37; border-radius: 999px;
+}
+
+/* ===== Book covers & small helpers (used by Home.js) ===== */
+.book-cover-shadow { box-shadow: 6px 8px 18px rgba(15, 81, 50, 0.28), -2px 0 0 rgba(0, 0, 0, 0.06); }
+.animate-fade-in { animation: fadeIn 0.25s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+.pay-option:has(input:checked) { border-color: #0f5132; background: #e8f3ee; }
+.line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+@media (max-width: 767px) {
+    .open-book-nav { grid-template-columns: 1fr auto; }
+    .book-spine, .book-ribbon { display: none; }
+    .book-page { padding: 10px 14px; min-height: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-bg-slide, .animate-fade-in { transition: none; animation: none; }
+}
